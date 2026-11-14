@@ -215,6 +215,21 @@ func TestParseMarkdownToHTML(t *testing.T) {
 			expected: "<p><a href=\"https://www.google.com\">Google</a></p>\n",
 		},
 		{
+			name:     "Line breaks",
+			input:    "Now what if I just\nwant to post smaller\nlines like I was\nwriting a haiku",
+			expected: "<p>Now what if I just<br>\nwant to post smaller<br>\nlines like I was<br>\nwriting a haiku</p>\n",
+		},
+		{
+			name:     "Blockquote line breaks",
+			input:    "> This is a quote\n> from someone wise",
+			expected: "<blockquote>\n<p>This is a quote<br>\nfrom someone wise</p>\n</blockquote>\n",
+		},
+		{
+			name:     "Paragraph breaks",
+			input:    "First paragraph.\n\nSecond paragraph.",
+			expected: "<p>First paragraph.</p>\n<p>Second paragraph.</p>\n",
+		},
+		{
 			name:     "Code Blocks",
 			input:    "```go\nfunc main() {\n\tfmt.Println(\"Hello, World!\")\n}\n```",
 			expected: "<pre><code class=\"language-go\">func main() {\n\tfmt.Println(&quot;Hello, World!&quot;)\n}\n</code></pre>\n",

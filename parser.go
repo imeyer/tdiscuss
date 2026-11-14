@@ -37,6 +37,7 @@ var markdown = goldmark.New(
 	),
 	goldmark.WithRendererOptions(
 		gmhtml.WithUnsafe(),
+		gmhtml.WithHardWraps(),
 	),
 )
 

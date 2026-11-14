@@ -470,7 +470,7 @@ func TestThreadRendersStoredMarkdown(t *testing.T) {
 		ListThreadPostsFunc: func(_ context.Context, _ ListThreadPostsParams) ([]ListThreadPostsRow, error) {
 			return []ListThreadPostsRow{{
 				ID:   1,
-				Body: pgtype.Text{String: "**bold**\n\n<script>alert(1)</script>\n\n# heading", Valid: true},
+				Body: pgtype.Text{String: "**bold**\nsecond line\n\n<script>alert(1)</script>\n\n# heading", Valid: true},
 			}}, nil
 		},
 	}
@@ -484,7 +484,7 @@ func TestThreadRendersStoredMarkdown(t *testing.T) {
 
 	require.Equal(t, http.StatusOK, rec.Code)
 	body := rec.Body.String()
-	assert.Contains(t, body, "<strong>bold</strong>")
+	assert.Contains(t, body, "<strong>bold</strong><br>\nsecond line")
 	assert.NotContains(t, body, "alert(1)")
 	assert.NotContains(t, body, "<h1>heading")
 }
